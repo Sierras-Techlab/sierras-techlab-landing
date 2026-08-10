@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1000" viewBox="0 0 1000 1000" role="img" aria-label="Sierras Techlab">
+  
+  <g transform="translate(119 168)">
+    <path d="M155 220 L305 72 L448 214 L532 132 L607 207" fill="none" stroke="#111821" stroke-width="25" stroke-linecap="square" stroke-linejoin="miter"/>
+    <text x="381" y="430" fill="#111821" text-anchor="middle" font-family="Avenir Next, Avenir, Helvetica Neue, sans-serif" font-size="172" font-weight="400" letter-spacing="-4">Sierras</text>
+    <text x="381" y="528" fill="#111821" text-anchor="middle" font-family="Avenir Next, Avenir, Helvetica Neue, sans-serif" font-size="78" font-weight="400" letter-spacing="16">Techlab</text>
+  </g>
+</svg>
