@@ -114,24 +114,41 @@ img { display: block; max-width: 100%; height: auto; }
 .stagger-services.reveal-ready,
 .stagger-process.reveal-ready,
 .stagger-team.reveal-ready { opacity: 1; transform: none; }
-.stagger-services.reveal-ready .service-card,
 .stagger-process.reveal-ready .process-list li,
 .stagger-team.reveal-ready .team-card {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity 550ms cubic-bezier(.22, 1, .36, 1), transform 550ms cubic-bezier(.22, 1, .36, 1);
 }
+.stagger-services.reveal-ready .service-card {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 550ms cubic-bezier(.22, 1, .36, 1) var(--stagger-delay, 0ms),
+    transform 550ms cubic-bezier(.22, 1, .36, 1) var(--stagger-delay, 0ms),
+    translate 250ms cubic-bezier(.22, 1, .36, 1),
+    border-color 250ms ease,
+    box-shadow 250ms ease;
+}
 .stagger-services.is-revealed .service-card,
 .stagger-process.is-revealed .process-list li,
 .stagger-team.is-revealed .team-card { opacity: 1; transform: none; }
-.stagger-services .service-card:nth-child(2),
 .stagger-process .process-list li:nth-child(2),
 .stagger-team .team-card:nth-child(2) { transition-delay: 70ms; }
-.stagger-services .service-card:nth-child(3),
 .stagger-process .process-list li:nth-child(3) { transition-delay: 140ms; }
-.stagger-services .service-card:nth-child(4),
 .stagger-process .process-list li:nth-child(4) { transition-delay: 210ms; }
 .stagger-process .process-list li:nth-child(5) { transition-delay: 280ms; }
+.stagger-services .service-card:nth-child(2) { --stagger-delay: 70ms; }
+.stagger-services .service-card:nth-child(3) { --stagger-delay: 140ms; }
+.stagger-services .service-card:nth-child(4) { --stagger-delay: 210ms; }
+
+@media (hover: hover) and (pointer: fine) {
+  .stagger-services .service-card:hover {
+    translate: 0 -4px;
+    border-color: rgba(34, 197, 94, .38);
+    box-shadow: 0 1.25rem 3rem rgba(0, 0, 0, .2), 0 0 1.75rem rgba(34, 197, 94, .06);
+  }
+}
 
 .hero { min-height: 49rem; margin-bottom: 3rem; padding-top: 10.5rem; display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 2rem; }
 .hero-copy { position: relative; z-index: 2; max-width: 47rem; }
@@ -296,4 +313,5 @@ img { display: block; max-width: 100%; height: auto; }
     transform: none !important;
     transition: none !important;
   }
+  .stagger-services .service-card { translate: none !important; }
 }
