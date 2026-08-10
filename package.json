@@ -1,5 +1,5 @@
 {
-  "name": "sierras-techlab-bootstrap",
+  "name": "sierras-techlab",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -32,5 +32,5 @@
     "typescript": "^5",
     "vitest": "^4.1.10"
   },
-  "packageManager": "pnpm@11.16.0"
+  "packageManager": "npm@11.6.2"
 }
