@@ -5,7 +5,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://sierrastechlab.com",
   ),
-  title: "Desarrollo de software en Villa Carlos Paz | Sierras Techlab",
+  title: "Desarrollo de software en Córdoba | Sierras Techlab",
   description:
     "Sistemas de gestión, automatizaciones, sitios web e integraciones a medida para PyMEs y emprendimientos.",
   alternates: { canonical: "/" },
