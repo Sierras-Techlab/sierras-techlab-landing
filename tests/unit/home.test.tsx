@@ -13,6 +13,10 @@ describe("homepage", () => {
       }),
     ).toBeInTheDocument();
     expect(screen.getByText("Sistemas de gestión a medida")).toBeInTheDocument();
+    expect(screen.getByTestId("featured-service")).toHaveClass("featured");
+    expect(
+      screen.getByTestId("featured-service").querySelector(".featured-mark"),
+    ).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Bastardos/i })).toBeInTheDocument();
     expect(screen.getAllByText("Co-founder & Full-stack Developer")).toHaveLength(2);
     expect(screen.getByRole("heading", { name: "Contanos tu idea o problema" })).toBeInTheDocument();

@@ -103,7 +103,21 @@ export default function Home() {
           </Reveal>
           <Reveal className="services-grid stagger-services">
             {services.map((service, index) => (
-              <article className={`service-card ${index === 0 ? "featured" : ""}`} key={service.number}>
+              <article
+                className={`service-card ${index === 0 ? "featured" : ""}`}
+                data-testid={index === 0 ? "featured-service" : undefined}
+                key={service.number}
+              >
+                {index === 0 && (
+                  <span className="featured-mark" aria-hidden="true">
+                    <Image
+                      src="/brand/sierras-techlab-mark-green.svg"
+                      alt=""
+                      width={420}
+                      height={420}
+                    />
+                  </span>
+                )}
                 <span className="service-number">{service.number}</span>
                 <div>
                   <h3>{service.title}</h3>
