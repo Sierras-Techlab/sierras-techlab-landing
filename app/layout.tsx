@@ -18,6 +18,12 @@ export const metadata: Metadata = {
     url: "/",
     siteName: "Sierras Techlab",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Sierras Techlab — Soluciones digitales a medida",
+    description:
+      "Transformamos procesos manuales en operaciones digitales simples, conectadas y eficientes.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
