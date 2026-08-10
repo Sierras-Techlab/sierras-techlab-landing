@@ -8,6 +8,12 @@ export default defineConfig({
     environment: "jsdom",
     setupFiles: ["./vitest.setup.ts"],
     passWithNoTests: true,
+    exclude: [
+      "**/node_modules/**",
+      "**/.git/**",
+      "**/.worktrees/**",
+      "**/.pnpm-store/**",
+    ],
   },
   resolve: { alias: { "@": path.resolve(import.meta.dirname, ".") } },
 });
