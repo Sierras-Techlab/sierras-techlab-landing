@@ -2,13 +2,27 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Sierras Techlab",
-  description: "Sierras Techlab",
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://sierrastechlab.com",
+  ),
+  title: "Desarrollo de software en Villa Carlos Paz | Sierras Techlab",
+  description:
+    "Sistemas de gestión, automatizaciones, sitios web e integraciones a medida para PyMEs y emprendimientos.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "es_AR",
+    title: "Sierras Techlab — Soluciones digitales a medida",
+    description:
+      "Transformamos procesos manuales en operaciones digitales simples, conectadas y eficientes.",
+    url: "/",
+    siteName: "Sierras Techlab",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
+    <html lang="es">
       <body>{children}</body>
     </html>
   );
