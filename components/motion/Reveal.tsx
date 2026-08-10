@@ -28,7 +28,7 @@ export function Reveal({
         element.classList.add("is-revealed");
         observer.unobserve(element);
       },
-      { threshold: 0.15 },
+      { threshold: 0.2, rootMargin: "0px 0px -15% 0px" },
     );
 
     observer.observe(element);

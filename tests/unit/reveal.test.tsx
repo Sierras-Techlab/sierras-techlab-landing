@@ -3,6 +3,7 @@ import { beforeEach, expect, it, vi } from "vitest";
 import { Reveal } from "@/components/motion/Reveal";
 
 let intersectionCallback: IntersectionObserverCallback;
+let observerOptions: IntersectionObserverInit | undefined;
 const observe = vi.fn();
 const unobserve = vi.fn();
 const disconnect = vi.fn();
@@ -13,8 +14,12 @@ beforeEach(() => {
   disconnect.mockClear();
 
   class MockIntersectionObserver {
-    constructor(callback: IntersectionObserverCallback) {
+    constructor(
+      callback: IntersectionObserverCallback,
+      options?: IntersectionObserverInit,
+    ) {
       intersectionCallback = callback;
+      observerOptions = options;
     }
 
     observe = observe;
@@ -35,6 +40,10 @@ it("revela el contenido una sola vez al intersectar", () => {
   const wrapper = screen.getByText("Contenido").parentElement!;
   expect(wrapper).toHaveClass("reveal-ready");
   expect(wrapper).not.toHaveClass("is-revealed");
+  expect(observerOptions).toEqual({
+    threshold: 0.2,
+    rootMargin: "0px 0px -15% 0px",
+  });
 
   act(() => {
     intersectionCallback(
